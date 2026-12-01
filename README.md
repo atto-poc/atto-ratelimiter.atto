@@ -76,3 +76,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Keyed counter actor, clock, policy store, bounded cache. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Implement integer token bucket with monotonic virtual clock and saturating refill; add sliding window oracle and partitioned limiter with documented consistency.
+
+### Executable acceptance workload
+Replay burst and steady workloads, clock rollback and boundary cases; compare decisions to independent token math.
+
+### Formal obligations
+Tokens within capacity, admitted cost bounded by initial capacity plus refill. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Decisions/sec, p99, key cardinality memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
