@@ -64,7 +64,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED"
-          node formal/two-bucket.mjs
+          test "$(git hash-object formal/two-bucket.mjs)" = c077c23425201998fd589cb023501ee045e7e318
+          node formal/two-bucket.mjs | tee "$RUNNER_TEMP/model-actual"
+          printf '%s\n' '{"states":2116,"edges":253920,"accepted":18768,"invalid":223560,"mutations":20460}' > "$RUNNER_TEMP/model-expected"
+          diff -u "$RUNNER_TEMP/model-expected" "$RUNNER_TEMP/model-actual"
   formal:
     runs-on: ubuntu-latest
     timeout-minutes: 5
