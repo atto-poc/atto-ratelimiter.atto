@@ -54,7 +54,22 @@ fnc check(bool condition, String scenario): void {
   fi
 }
 
+fnc exercise_partition(): void {
+  let mut TokenBucket left = new TokenBucket(3);
+  let mut TokenBucket right = new TokenBucket(3);
+  check(left.allow(0,3) && left.balance() == 0, "left initial budget");
+  check(right.balance() == 3 && right.allow(0,2), "independent right budget");
+  check(!left.allow(0,1) && right.balance() == 1, "left denial isolates right");
+  check(left.allow(2,2) && left.balance() == 0, "left refill");
+  check(!left.allow(1,1) && left.balance() == 0, "left clock regression");
+  check(right.allow(1,2) && right.balance() == 0, "right independent clock");
+  check(!right.allow(100,4) && right.balance() == 0, "invalid cost does not refill");
+  check(right.allow(2,1) && right.balance() == 0, "invalid request preserves clock");
+  check(left.allow(100,3) && !left.allow(100,1), "saturated refill");
+}
+
 pub fnc main(): void {
   exercise();
+  exercise_partition();
   stdio.stdout.println("PASS ratelimiter");
 }
